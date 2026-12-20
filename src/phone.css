@@ -1,0 +1,219 @@
+/* Player tools stay together so the compass and the walker keep the centre. */
+#player-tools {
+  position:absolute;top:3.7vh;right:2.2vw;display:flex;align-items:stretch;gap:8px;
+}
+#hud #phone-toggle,#hud #phone-notice {
+  display:flex;align-items:center;gap:6px;border:1px solid #fff4d026;
+  box-shadow:0 4px 18px #071e192e;background:#102d29ee;color:#fff9e9;
+  font:550 13px/1.5 system-ui;border-radius:7px;padding:8px 12px;
+}
+#hud #phone-toggle:hover,#hud #phone-notice:hover {background:#18483f}
+#phone-toggle kbd {color:inherit;background:none;border:1px solid #ffe7af8a;box-shadow:none}
+#phone-toggle i {width:7px;height:7px;border-radius:50%;background:#ffcb79}
+#phone-toggle svg,#handset svg {
+  width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+#phone-toggle b,#handset b {
+  background:#bd4535;color:white;min-width:18px;height:18px;border-radius:12px;
+  font:650 11px/18px system-ui;padding:0 5px;text-align:center;
+}
+#phone-toggle b {background:#ffc982;color:#41250b}
+#hud #phone-notice {
+  position:absolute;top:calc(100% + 8px);right:0;width:min(277px,95vw);padding:11px 14px;
+  text-align:left;gap:11px;animation:unfold .17s ease-out;
+}
+#phone-notice .phone-avatar {width:37px}
+#phone-notice small {color:#fff8e4}
+.phone-avatar {
+  display:grid;place-items:center;flex:none;width:46px;aspect-ratio:1;border-radius:50%;
+  color:#fffaf0;font:650 17px/1 var(--serif);background:#ad583f;
+  box-shadow:inset 0 0 0 3px #fff4,0 0 0 1px #162b2c1f;
+}
+.face-Gino {background:#476776}
+.face-Leo {background:#8b6829}
+.face-Gabriella {background:#296d62}
+.face-Arturo {background:#59648c}
+.face-Bianca {background:#96526a}
+.phone-name {display:grid;gap:3px;min-width:0;text-align:left}
+.phone-name small,.phone-name strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone-name strong {font-weight:650}
+#hud #panel:has(> #handset) {
+  right:clamp(20px,4vw,86px);bottom:4dvh;max-height:none;max-width:none;
+  width:min(94vw,clamp(352px,47vh,402px));height:min(92dvh,762px);padding:7px;
+  border:2px solid #829c8e;border-radius:39px;translate:0;background:#102322;
+  overflow:hidden;box-shadow:0 0 0 2px #0d2326,0 16px 54px #08151569,0 7px 13px #0a231c38;
+  animation:lift-phone .23s cubic-bezier(.18,.74,.24,1);
+}
+@keyframes lift-phone {from{transform:translateY(44px) rotate(1.5deg);opacity:.4}to{transform:none;opacity:1}}
+#handset {
+  --pine:#13534a;--line:#203f3518;--sub:#556d67;--top:34px;--edge:19px;
+  display:flex;flex-direction:column;position:relative;isolation:isolate;width:100%;height:100%;
+  overflow:hidden;border-radius:30px;background:#fffdf7;color:#193b34;outline:none;
+  font:450 14px/1.45 system-ui,"PingFang SC",sans-serif;letter-spacing:0;
+}
+#handset>*:not(main){flex:none}
+#handset button {display:inline-flex;justify-content:center;align-items:center;gap:5px;outline-offset:-3px}
+#handset button:disabled {cursor:default;opacity:.5}
+#handset small {font:400 13px/1.45 system-ui;letter-spacing:0;color:var(--sub)}
+#handset time {font:500 11px/1.42 system-ui;color:var(--sub);font-variant-numeric:tabular-nums}
+#handset .phone-top {
+  position:absolute;left:0;right:0;top:0;height:var(--top);display:flex;align-items:center;
+  justify-content:space-between;padding:2px 22px 0 24px;font-size:11px;font-weight:600;
+  color:white;z-index:1;
+}
+#handset .phone-top time {color:inherit;font-size:13px;font-weight:660}
+.phone-top i {position:absolute;left:50%;transform:translateX(-50%);background:#0e1a1a;width:68px;height:15px;border-radius:20px}
+.phone-top span {display:flex;gap:3px;align-items:center}
+#handset .phone-top svg {width:15px;stroke-width:3}
+.phone-hero {
+  height:clamp(118px,20vh,169px);padding:var(--edge);display:flex;align-items:end;position:relative;
+  background:linear-gradient(180deg,#052a2fbf,transparent 48%),linear-gradient(32deg,#032c2ae6,transparent 65%),
+    radial-gradient(circle at 71% 42%,#ffda94 0 9%,transparent 9.5%),
+    linear-gradient(150deg,transparent 58%,#28695e 58.5%),linear-gradient(25deg,#124940 40%,#78b7ad 40.5%,#f3eabc);color:white;
+}
+#handset .phone-hero small {color:#fff7d9;font-size:12px;letter-spacing:.08em;font-weight:600}
+.phone-hero strong {display:block;font:700 26px/1.34 var(--serif);letter-spacing:.04em}
+#handset [data-act=close] {
+  position:absolute;top:calc(var(--top) + 6px);right:14px;z-index:2;
+  width:32px;height:32px;border-radius:50%;color:white;background:#062723aa;backdrop-filter:blur(6px);
+}
+#handset [data-act=close]:hover {background:#082d27}
+#handset [data-act=close] svg {width:21px;height:21px}
+#handset main {
+  flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#668b825c transparent;outline-offset:-3px;
+}
+#handset nav {display:flex;border-top:1px solid var(--line);padding:6px 6px 13px;margin:0;background:#f4f5ed}
+#handset nav button {flex:1;height:42px;position:relative;color:var(--sub);font-size:14px;gap:7px;font-weight:500}
+#handset nav [aria-pressed=true] {color:var(--pine);font-weight:720}
+#handset nav [aria-pressed=true] svg {stroke-width:2.3}
+#handset nav button:hover {color:#a84b21}
+#handset::after {
+  content:"";position:absolute;bottom:5px;width:88px;height:4px;background:#102725;border-radius:5px;align-self:center;
+}
+#handset[data-view=contacts] main {display:flex;flex-direction:column;padding:2px 0}
+#handset .phone-row {
+  flex:1 0 auto;justify-content:start;width:100%;gap:12px;min-height:60px;
+  padding:8px var(--edge);font-size:16px;position:relative;
+}
+#handset .phone-row:not(:last-child)::after {
+  content:"";position:absolute;bottom:0;right:var(--edge);left:calc(var(--edge) + 58px);height:1px;background:var(--line);
+}
+#handset .phone-row:hover {background:#f4f1e4}
+#handset .phone-name {flex:1}
+#handset .phone-name em {font:450 11px system-ui;color:var(--sub);margin-left:6px}
+#handset .phone-meta {display:flex;flex-direction:column;align-items:end;gap:5px}
+#handset .phone-row:has(b:not([hidden])) small {color:#173f33;font-weight:550}
+#handset .phone-story {display:flex;gap:10px;padding:17px var(--edge);border-bottom:1px solid var(--line)}
+#handset .phone-story>.phone-avatar {width:39px;align-self:flex-start}
+#handset .phone-story>div {flex:1;min-width:0}
+#handset .phone-story time {float:right;line-height:22px}
+#handset .phone-author {font-size:15px;font-weight:670}
+#handset .phone-body {margin:5px 0 9px;font-size:14px;line-height:1.65}
+#handset .phone-links {display:flex;align-items:center;justify-content:space-between;gap:5px}
+#handset .phone-links button,#handset .phone-map,#handset [data-act=follow] {
+  color:var(--pine);font-size:12px;font-weight:600;gap:4px;min-height:30px;
+}
+#handset .phone-map {background:#e4eee4;padding:0 9px;border-radius:8px}
+#handset .phone-links svg,#handset .phone-map svg {width:15px;height:15px}
+#handset .phone-map:hover,#handset .phone-links button:hover,#handset .phone-author:hover {color:#9d421b}
+#handset .phone-photo {display:block;cursor:zoom-in;max-width:100%;margin:0 0 8px;border-radius:10px}
+#handset .phone-photo img {display:block;height:auto;max-width:100%;border-radius:inherit}
+#handset .phone-photo [height="1200"] {width:min(18dvh,100%)}
+#handset .phone-viewer {
+  padding:0;border:none;background:transparent;color:white;cursor:zoom-out;
+  max-width:none;max-height:none;overflow:visible;pointer-events:auto;
+}
+#handset .phone-viewer::backdrop {background:#081919da;backdrop-filter:blur(9px)}
+#handset .phone-viewer img {
+  display:block;max-width:94vw;max-height:calc(94dvh - 56px);width:auto;height:auto;
+  border-radius:8px;box-shadow:0 18px 42px #0005;
+}
+#handset .phone-viewer button {display:flex;margin:9px auto 0;height:40px;padding:0 13px;border-radius:20px;background:#19352edb}
+#handset[data-view=thread] {background:#eef0e8}
+#handset[data-view=thread] .phone-top {color:#20463c}
+#handset[data-view=thread] [data-act=close] {background:#e7ede5;color:var(--pine);top:calc(var(--top) + 14px)}
+#handset .phone-chat-head {
+  display:flex;align-items:center;padding:calc(var(--top) + 7px) 57px 11px 6px;
+  border-bottom:1px solid var(--line);background:#fffdf7;
+}
+#handset [data-act=back] {width:33px;height:45px}
+#handset .phone-contact {display:flex;align-items:center;gap:9px;flex:1;font-size:16px;min-width:0}
+#handset .phone-contact small {font-size:12px}
+#handset .phone-contact .phone-avatar {width:39px}
+#handset .phone-chat-head button:hover,#handset[data-view=thread] [data-act=close]:hover {color:#a54824}
+#handset[data-view=thread] main {padding:15px 14px}
+#handset .phone-day,#handset .phone-typing {display:block;text-align:center;margin:6px 0 15px;font-size:12px;color:#586d64}
+#handset .phone-typing {text-align:left;margin-left:44px}
+#handset .phone-line {display:flex;align-items:start;gap:8px;margin-bottom:12px}
+#handset .phone-line.mine {justify-content:end}
+#handset .phone-line .phone-avatar {width:33px}
+#handset .bubble {
+  max-width:78%;border-radius:5px 17px 17px 17px;background:#fffef9;font-size:15px;
+  padding:10px 13px 6px;line-height:1.58;overflow-wrap:anywhere;box-shadow:0 1px 3px #1c48380d;
+}
+#handset .bubble span {white-space:pre-wrap;user-select:text;unicode-bidi:plaintext}
+#handset .bubble time {display:block;text-align:right;margin-top:3px;font-size:10px}
+#handset .mine .bubble {background:#155447;color:#fffef8;border-radius:17px 5px 17px 17px}
+#handset .mine time {color:#d4e6d8}
+#handset .bubble .phone-map {width:100%;margin:8px 0 4px}
+#handset .phone-intro {display:grid;justify-items:center;gap:5px;color:#35574e;margin:clamp(8px,9vh,90px) auto 0}
+#handset .phone-intro .phone-avatar {width:74px;margin-bottom:4px}
+#handset .phone-intro strong {font-size:18px}
+#handset .phone-editor {background:#fffdf7;padding:11px 11px 19px;box-shadow:0 -1px 0 var(--line)}
+#handset .suggestions {display:flex;flex-wrap:wrap;gap:5px;padding:0 0 9px}
+#handset .suggestions button {
+  font-size:12px;border:1px solid #bfd1c7;border-radius:18px;color:var(--pine);min-height:32px;padding:4px 8px;
+}
+#handset .suggestions button:enabled:hover {background:#e4eee5}
+#handset form {display:flex;align-items:center;gap:8px}
+#handset input {
+  flex:1;min-width:0;width:0;border-radius:22px;outline:none;box-shadow:none;border:1px solid transparent;
+  background:#edf0e8;color:#132e26;font:15px/22px system-ui;padding:9px 14px;user-select:text;
+}
+#handset input:focus {border-color:#618c7f}
+#handset input::placeholder {color:var(--sub)}
+#handset form button {width:40px;height:40px;border-radius:50%;background:var(--pine);color:white}
+#handset form button:hover:enabled {background:#073f31}
+#handset form button svg {width:22px;height:22px}
+#handset [data-act=latest] {
+  position:absolute;align-self:center;bottom:72px;background:#fff6db;border:1px solid #caba90;
+  border-radius:20px;padding:7px 12px;box-shadow:0 2px 10px #293f3626;font-size:12px;
+}
+#handset[data-view=thread] [data-act=latest] {bottom:150px}
+@media(max-width:1000px) {
+  #hud #phone-notice {top:calc(100% + 64px)}
+}
+@media(max-width:660px) {
+  #hud #panel:has(> #handset) {bottom:2dvh;right:50%;translate:50% 0;height:min(96dvh,750px)}
+  #hud #player-tools {gap:4px}
+  #hud #phone-toggle {padding:6px 8px}
+  #hud #phone-toggle kbd {display:none}
+  #handset input {font-size:16px}
+}
+@media(max-width:375px) {
+  #handset {--edge:12px}
+  #handset .phone-contact .phone-avatar {display:none}
+}
+@media(max-height:615px) {
+  #handset {--top:28px}
+  #handset .phone-hero {height:88px;padding:7px 17px}
+  #handset .phone-hero strong {font-size:19px}
+  #handset .phone-row {min-height:52px;padding-block:5px}
+  #handset .phone-row .phone-avatar {width:37px}
+  #handset nav {padding:0 6px 9px}
+  #handset .phone-editor {padding:5px 9px 12px}
+  #handset .suggestions {padding-bottom:4px}
+  #handset .suggestions button {font-size:11px;min-height:26px}
+  #handset .phone-intro {margin-top:0}
+  #handset .phone-intro .phone-avatar {width:46px}
+  #handset .phone-chat-head {padding-top:28px;padding-bottom:5px}
+  #handset[data-view=thread] [data-act=close] {top:35px}
+}
+@media(max-height:400px) {
+  #handset .phone-top {display:none}
+  #handset .phone-hero {height:65px}
+  #handset .phone-chat-head {padding-top:4px}
+  #handset[data-view=thread] [data-act=close],#handset [data-act=close] {top:10px}
+  #handset .phone-intro {display:none}
+}
